@@ -1,0 +1,27 @@
+# config/services.yaml
+parameters:
+    uploads_directory: '%kernel.project_dir%/public/uploads/photos'
+    pdf_directory: '%kernel.project_dir%/public/uploads/pdfs'
+    base_url: '%env(BASE_URL)%'
+services:
+    App\Naming\CustomNamer:
+        public: true
+        tags:
+            - { name: 'vich_uploader.namer', mapping: 'user_photos' }
+    App\Controller\UserController:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'

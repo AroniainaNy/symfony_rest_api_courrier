@@ -1,0 +1,39 @@
+# config/packages/security.yaml
+security: 
+    # enable_authenticator_manager: true
+    password_hashers:
+        App\Entity\Inscription:
+            algorithm: auto
+        App\Entity\User:
+            algorithm: auto
+
+    # Définition des providers d'utilisateurs
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: emailUser
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        # Firewall pour la route de login
+        login:
+            pattern: ^/api/login
+            stateless: true
+            json_login:
+                check_path: /api/login_check
+                username_path: emailUser
+                password_path: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+        # Firewall pour les API protégées par JWT
+        api:
+            pattern:   ^/api
+            stateless: true
+            jwt: ~
+        
+    access_control:
+        - { path: ^/api/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api,       roles: IS_AUTHENTICATED_FULLY }

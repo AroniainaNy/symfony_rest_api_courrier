@@ -1,0 +1,7 @@
+# config/packages/mercure.yaml
+mercure:
+    hubs:
+        default:
+            url: '%env(resolve:MERCURE_URL)%'
+            jwt:
+                secret: '%env(resolve:MERCURE_JWT_SECRET)%'
